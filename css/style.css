@@ -1,132 +1,100 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial,Helvetica,sans-serif;
+/* styles.css */
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f4f4;
 }
 
-body{
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    transition:1s;
-    overflow:hidden;
+header {
+  background-color: #333;
+  color: white;
+  padding: 15px;
+  text-align: center;
 }
 
-/* Center */
-
-.container{
-    text-align:center;
+.search-box {
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
-/* Premium Button */
-
-#themeBtn{
-
-    width:230px;
-    height:230px;
-
-    border:none;
-    outline:none;
-
-    border-radius:50%;
-
-    cursor:pointer;
-
-    color:#fff;
-
-    font-size:32px;
-
-    font-weight:bold;
-
-    letter-spacing:3px;
-
-    background:linear-gradient(145deg,#ffffff33,#00000088);
-
-    backdrop-filter:blur(20px);
-
-    box-shadow:
-    0 0 20px rgba(255,255,255,.2),
-    inset 0 0 20px rgba(255,255,255,.15),
-    0 0 80px rgba(255,255,255,.2);
-
-    transition:.35s;
+#searchInput {
+  width: 50%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
 }
 
-#themeBtn:hover{
-
-    transform:scale(1.08);
-
+#torchBtn {
+  padding: 10px 20px;
+  margin-left: 10px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
 }
 
-#themeBtn:active{
-
-    transform:scale(.92);
-
+#torchBtn.off {
+  background-color: #555;
 }
 
-/* ================= THEMES ================= */
-
-/* Theme 1 */
-
-.theme1{
-
-background:
-linear-gradient(135deg,#141E30,#243B55);
-
+#torchBtn:hover {
+  background-color: #0056b3;
 }
 
-/* Theme 2 */
-
-.theme2{
-
-background:
-linear-gradient(135deg,#ff512f,#dd2476);
-
+/* Articles Section */
+.articles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  padding: 10px;
 }
 
-/* Theme 3 */
-
-.theme3{
-
-background:
-linear-gradient(135deg,#00c6ff,#0072ff);
-
+.article {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  width: 30%;
+  margin: 10px;
+  padding: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
 }
 
-/* Theme 4 */
-
-.theme4{
-
-background:
-linear-gradient(135deg,#00b09b,#96c93d);
-
+.article:hover {
+  transform: scale(1.02);
 }
 
-/* Theme 5 */
-
-.theme5{
-
-background:
-linear-gradient(135deg,#7F00FF,#E100FF);
-
+.article img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
 }
 
-/* Theme 6 */
-
-.theme6{
-
-background:
-linear-gradient(135deg,#f7971e,#ffd200);
-
+footer {
+  background-color: #333;
+  color: white;
+  padding: 15px;
+  text-align: center;
+  margin-top: 20px;
 }
 
-/* Theme 7 */
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
 
-.theme7{
-
-background:
-linear-gradient(135deg,#ff0844,#ffb199);
-
+button:hover {
+  background-color: #0056b3;
 }
