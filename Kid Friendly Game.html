@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kid Friendly Game</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; padding: 20px; }
+  .points { font-size: 24px; margin: 20px 0; }
+  input { padding: 10px; font-size: 16px; margin: 5px; width: 100px; }
+  button { padding: 10px 20px; font-size: 16px; margin: 10px; }
+</style>
+</head>
+<body>
+
+<h2>Game Points System</h2>
+<div class="points" id="pointsDisplay">Points: 0</div>
+<input type="number" id="amount" placeholder="Amount" />
+<button onclick="addPoints()">Add Points</button>
+
+<h3>Pay 1$</h3>
+<button onclick="payPoints()">Pay</button>
+
+<script>
+let points = 0;
+
+function addPoints() {
+  const amt = parseInt(document.getElementById('amount').value);
+  if (!isNaN(amt)) {
+    points += amt;
+    document.getElementById('pointsDisplay').innerText = "Points: " + points;
+  }
+}
+
+function payPoints() {
+  if (points >= 1) {
+    points -= 1;
+    document.getElementById('pointsDisplay').innerText = "Points: " + points;
+    alert("Payment successful! Enjoy the game.");
+  } else {
+    alert("Not enough points!");
+  }
+}
+</script>
+
+</body>
+</html>
