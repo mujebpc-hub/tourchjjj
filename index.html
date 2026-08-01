@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torch Button</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            width:100vw;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#000;
+            overflow:hidden;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        #torchBtn{
+            width:220px;
+            height:220px;
+            border:none;
+            border-radius:50%;
+            cursor:pointer;
+            background:#1a1a1a;
+            color:#fff;
+            font-size:28px;
+            font-weight:bold;
+            box-shadow:
+                0 0 20px rgba(255,255,255,.2),
+                inset 0 0 20px rgba(255,255,255,.08);
+            transition:.25s;
+        }
+
+        #torchBtn:hover{
+            transform:scale(1.05);
+            box-shadow:
+                0 0 40px rgba(255,255,255,.35),
+                inset 0 0 20px rgba(255,255,255,.15);
+        }
+
+        #torchBtn:active{
+            transform:scale(.95);
+        }
+    </style>
+</head>
+<body>
+
+    <button id="torchBtn">🔦</button>
+
+</body>
+</html>
