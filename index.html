@@ -1,22 +1,110 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Theme Switch</title>
-
-<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Article Website</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+  header, footer { background: #333; color: white; padding: 10px; text-align: center; }
+  .search-box { padding: 10px; }
+  .articles { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px; }
+  .article { border: 1px solid #ccc; padding: 10px; width: calc(33% - 20px); box-sizing: border-box; }
+  .article img { width: 100%; height: auto; }
+  #torchButton { margin: 10px; padding: 10px; background: #007bff; color: white; border: none; cursor: pointer; }
+  #torchButton.off { background: #555; }
+  .footer { margin-top: 20px; }
+</style>
 </head>
-<body class="theme1">
+<body>
 
-<div class="container">
+<header>
+  <h1>मेरा Article वेबसाइट</h1>
+</header>
 
-    <button id="themeBtn">
-        CLICK
-    </button>
-
+<div class="search-box">
+  <input type="text" id="searchInput" placeholder="खोजें..." onkeyup="searchArticles()" />
+  <button id="torchBtn" onclick="toggleTorch()">लाइट ऑन</button>
 </div>
 
-<script src="script.js"></script>
+<div class="articles" id="articlesContainer">
+  <!-- Articles जोड़ेंगे यहाँ -->
+</div>
+
+<footer>
+  <div class="footer">
+    <p>1 डॉलर का भुगतान करें</p>
+    <button onclick="redirectToGame()">खेल शुरू करें</button>
+  </div>
+</footer>
+
+<script>
+// Articles डेटा (मैनुअल एड)
+const articles = [
+  {
+    title: "प्रकृति का सुंदर दृश्य",
+    image: "default.png"
+  },
+  {
+    title: "तकनीक के नए आयाम",
+    image: "default.png"
+  }
+];
+
+// Articles दिखाने का function
+function displayArticles() {
+  const container = document.getElementById('articlesContainer');
+  container.innerHTML = "";
+  for (const article of articles) {
+    const div = document.createElement('div');
+    div.className = 'article';
+    div.innerHTML = `
+      <img src="${article.image}" alt="${article.title}" />
+      <h3>${article.title}</h3>
+    `;
+    container.appendChild(div);
+  }
+}
+displayArticles();
+
+// Search function
+function searchArticles() {
+  const query = document.getElementById('searchInput').value.toLowerCase();
+  const filtered = articles.filter(a => a.title.toLowerCase().includes(query));
+  const container = document.getElementById('articlesContainer');
+  container.innerHTML = "";
+  for (const article of filtered) {
+    const div = document.createElement('div');
+    div.className = 'article';
+    div.innerHTML = `
+      <img src="${article.image}" alt="${article.title}" />
+      <h3>${article.title}</h3>
+    `;
+    container.appendChild(div);
+  }
+}
+
+// Torch toggle
+let torchOn = false;
+function toggleTorch() {
+  torchOn = !torchOn;
+  const btn = document.getElementById('torchBtn');
+  if (torchOn) {
+    btn.innerText = "लाइट ऑफ";
+    btn.classList.remove('off');
+    // यहाँ मोबाइल का torch ऑन करने का code आएगा (Web API support limited)
+  } else {
+    btn.innerText = "लाइट ऑन";
+    btn.classList.add('off');
+    // यहाँ मोबाइल का torch ऑफ करने का code आएगा
+  }
+}
+
+// Redirect to fake game page
+function redirectToGame() {
+  window.location.href = "kid_friendly_game.html"; // ये एक अलग HTML page होगी
+}
+</script>
+
 </body>
 </html>
